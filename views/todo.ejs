@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="nav">
+        <h2>Todo App</h2>
+        <a href="/auth/logout">Logout</a>
+    </div>
+
+    <h1>Welcome <%= user.name %></h1>
+
+    <form method="POST" action="/todos/create">
+        <input name="title" placeholder="Enter new todo..." />
+        <button>Add</button>
+    </form>
+
+    <ul>
+        <% todos.forEach(t => { %>
+            <li>
+                <span><%= t.title %></span>
+                <a href="/todos/delete/<%= t._id %>">❌</a>
+            </li>
+        <% }) %>
+    </ul>
+
+</div>
+
+</body>
+</html>
